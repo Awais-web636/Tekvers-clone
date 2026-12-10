@@ -1,0 +1,48 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { getDb } from "@/lib/mongodb";
+
+export const runtime = "nodejs";
+
+const submissionSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().email().max(254),
+  company: z.string().trim().max(120).optional().default(""),
+  service: z.string().trim().max(120).optional().default(""),
+  website: z.string().trim().max(300).optional().default(""),
+  message: z.string().trim().min(10).max(5000),
+}).strict();
+
+export async function POST(request: Request) {
+  let payload: unknown;
+
+  try {
+    payload = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
+  }
+
+  const parsed = submissionSchema.safeParse(payload);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Please check your details and try again.", fields: parsed.error.flatten().fieldErrors },
+      { status: 400 },
+    );
+  }
+
+  try {
+    await (await getDb()).collection("contact_submissions").insertOne({
+      ...parsed.data,
+      status: "new",
+      createdAt: new Date(),
+    });
+
+    return NextResponse.json({ message: "Thanks for reaching out. We’ll be in touch soon." }, { status: 201 });
+  } catch (error) {
+    console.error("Failed to save contact submission to MongoDB:", error);
+    return NextResponse.json(
+      { error: "We couldn’t save your request right now. Please try again shortly." },
+      { status: 503 },
+    );
+  }
+}
