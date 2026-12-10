@@ -52,7 +52,7 @@ async function ensureSchema(db: Db) {
 /** Returns the app database with all collections/indexes guaranteed to exist. */
 export async function getDb() {
   const client = await getMongoClient();
-  const db = client.db(process.env.MONGODB_DB);
+  const db = client.db(process.env.MONGODB_DB || "tekvers");
   if (!global._mongoSchemaPromise) {
     global._mongoSchemaPromise = ensureSchema(db).catch((error) => {
       global._mongoSchemaPromise = undefined;

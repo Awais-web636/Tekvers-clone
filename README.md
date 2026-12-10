@@ -43,4 +43,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
+For signup, login, and contact submissions to work in production, add these environment variables in the Vercel project settings and redeploy:
+
+- `MONGODB_URI`: the connection string for a reachable MongoDB deployment (not the local `127.0.0.1` URI from `.env.example`).
+- `MONGODB_DB`: `tekvers` (defaults to `tekvers` if omitted).
+- `AUTH_SECRET`: a private, randomly generated secret used to sign session tokens.
+
+Ensure the MongoDB deployment's network and database-user permissions allow the Vercel app to connect and create collections and indexes. Never commit production credentials or expose them through `NEXT_PUBLIC_` variables.
+
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
