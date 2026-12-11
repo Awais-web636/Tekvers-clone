@@ -14,6 +14,7 @@ const jost = Jost({ variable: "--font-jost", subsets: ["latin"], weight: ["300",
 export const metadata: Metadata = {
   title: { default: "TEKVERS | AI, Software & Cloud Engineering Partner", template: "%s | TEKVERS" },
   description: "Tekvers is a full-service technology agency building AI, software, ERP, and cloud products for ambitious companies.",
+  icons: { icon: "/icon.svg" },
   metadataBase: new URL("https://www.tekvers.com"),
   openGraph: {
     title: "TEKVERS | AI, Software & Cloud Engineering Partner",
