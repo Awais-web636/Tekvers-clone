@@ -201,7 +201,7 @@ export function Header() {
         <div className="tv-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <nav>
             <ul className="tv-menu__list">
-              {[{ label: "Home", href: "/" }, ...mainNav, { label: "Contact", href: "/contact" }, ...(user ? [] : [{ label: "Log in", href: "/login" }])].map((item, i) => (
+              {[{ label: "Home", href: "/" }, ...mainNav, { label: "Contact", href: "/contact" }].map((item, i) => (
                 <li key={item.href}>
                   <Link href={item.href} className="tv-menu__link" onClick={() => setOpen(false)}>
                     <span className="tv-menu__index">0{i + 1}</span>
@@ -210,11 +210,25 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            {user && (
-              <button type="button" className="tv-menu__logout" onClick={() => { setOpen(false); logout(); }}>
-                <span>Log out ({user.name.split(" ")[0]})</span>
-              </button>
-            )}
+            <div className="tv-menu__auth">
+              {user ? (
+                <>
+                  <p className="tv-menu__who">
+                    <span className="tv-menu__avatar" aria-hidden>{user.name.trim().charAt(0).toUpperCase()}</span>
+                    <span className="tv-menu__who-text">
+                      <span className="tv-menu__who-label">Signed in as</span>
+                      <span className="tv-menu__who-name">{user.name}</span>
+                    </span>
+                  </p>
+                  <button type="button" className="tv-menu__logout" onClick={() => { setOpen(false); logout(); }}>Log out</button>
+                </>
+              ) : !loading ? (
+                <>
+                  <Link href="/login" className="tv-menu__btn tv-menu__btn--solid" onClick={() => setOpen(false)}>Log in</Link>
+                  <Link href="/signup" className="tv-menu__btn tv-menu__btn--outline" onClick={() => setOpen(false)}>Sign up</Link>
+                </>
+              ) : null}
+            </div>
           </nav>
         </div>
       )}

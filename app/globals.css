@@ -927,7 +927,7 @@ slateY(-4px); border-color: rgba(46,91,255,.28); box-shadow: var(--shadow-md); }
 /* Logout button – always visible on the dark header */
 .tv-header__logout { display:inline-flex; align-items:center; padding:.5rem 1.1rem; font:inherit; font-size:.85rem; font-weight:500; line-height:1; white-space:nowrap; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.55); border-radius:999px; cursor:pointer; transition:background .2s, border-color .2s; }
 .tv-header__logout:hover, .tv-header__logout:focus-visible { background:#c23a3a; border-color:#c23a3a; color:#fff; outline:none; }
-.tv-menu__logout { margin-top:1.5rem; padding:.9rem 1.4rem; font:inherit; font-size:1rem; color:#fff; background:#c23a3a; border:0; border-radius:999px; cursor:pointer; }
+.tv-menu__logout { width:100%; margin:0; padding:1rem 1.4rem; font:inherit; font-size:1rem; font-weight:500; color:#fff; background:#c23a3a; border:0; border-radius:999px; cursor:pointer; }
 
 /* Insights carousel, testimonials, explore pills, product cards (home page) */
 .tv-carousel__controls { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.75rem; flex-wrap:wrap; }
@@ -1006,3 +1006,21 @@ slateY(-4px); border-color: rgba(46,91,255,.28); box-shadow: var(--shadow-md); }
 .tv-card { display: block; }
 .tv-ctaband { padding-top: 0; }
 .tv-page__closing em { font-style: italic; color: var(--cobalt); }
+
+/* Mobile: auth controls live in the slide-out menu (header stays logo + talk + burger) */
+@media (max-width: 980px) {
+  .tv-header__user, .tv-header__login { display: none; }
+}
+.tv-menu { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+.tv-menu nav { max-width: var(--container); margin-inline: auto; }
+.tv-menu__auth { display:flex; flex-direction:column; gap:.75rem; margin-top:1.75rem; }
+.tv-menu__btn { display:flex; align-items:center; justify-content:center; padding:1rem 1.4rem; border-radius:999px; font-size:1rem; font-weight:500; text-decoration:none; border:1px solid var(--ink); transition:background .2s,color .2s; }
+.tv-menu__btn--solid { background:var(--ink); color:#fff; }
+.tv-menu__btn--outline { background:transparent; color:var(--fg); }
+.tv-menu__btn--outline:hover { background:var(--ink); color:#fff; }
+.tv-menu__who { display:flex; align-items:center; gap:.85rem; margin:0; padding:.9rem 1rem; border:1px solid var(--line-strong); border-radius:16px; background:var(--surface); }
+.tv-menu__avatar { flex:none; width:2.5rem; height:2.5rem; border-radius:50%; display:grid; place-items:center; background:var(--cobalt); color:#fff; font-weight:600; }
+.tv-menu__who-text { display:flex; flex-direction:column; min-width:0; }
+.tv-menu__who-label { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--fg-3); }
+.tv-menu__who-name { font-size:1rem; color:var(--fg); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width: 420px) { .tv-header__talk { display:none; } }
