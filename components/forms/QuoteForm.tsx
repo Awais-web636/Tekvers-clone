@@ -13,8 +13,7 @@ type ServiceOption = {
 type QuoteFormProps = {
   serviceOptions: ServiceOption[];
   textareaRows: number;
-  /** "home" mirrors the tekvers.com home-page form (Service Interest, Website, Submit Request). */
-  variant?: "default" | "home";
+  variant?: "default" | "home" | "home-cta";
 };
 
 type FormFeedback = {
@@ -23,7 +22,8 @@ type FormFeedback = {
 };
 
 export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }: QuoteFormProps) {
-  const home = variant === "home";
+  const home = variant === "home" || variant === "home-cta";
+  const homeCta = variant === "home-cta";
   const { notify } = useAuth();
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<FormFeedback | null>(null);
@@ -44,7 +44,7 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
           email: formData.get("email"),
           company: formData.get("company"),
           service: formData.get("service"),
-          website: home ? formData.get("website") : undefined,
+          website: variant === "home" ? formData.get("website") : undefined,
           message: formData.get("message"),
         }),
       });
@@ -77,6 +77,19 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
     }
   }
 
+  const serviceField = (
+    <label className="tv-field">
+      <span>{home ? "Service Interest *" : "Service needed"}</span>
+      <select name="service" defaultValue="" required={home}>
+        <option value="" disabled>Select a service</option>
+        {serviceOptions.map((service) => (
+          <option key={service.slug} value={service.title}>{service.shortTitle}</option>
+        ))}
+        <option value="Other">Other</option>
+      </select>
+    </label>
+  );
+
   return (
     <div className="tv-contact-card">
       <h3 className="tv-contact-card__title">{home ? "Get a Free Quote" : "Get a Quote"}</h3>
@@ -92,29 +105,22 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
             <input name="email" type="email" required maxLength={254} placeholder="you@company.com" />
           </label>
         </div>
-        <div className="tv-form__row">
-          {home ? (
-            <label className="tv-field">
-              <span>Website</span>
-              <input name="website" maxLength={300} placeholder="https://" />
-            </label>
-          ) : (
-          <label className="tv-field">
-            <span>Company</span>
-            <input name="company" maxLength={120} placeholder="Company name" />
-          </label>
-          )}
-          <label className="tv-field">
-            <span>{home ? "Service Interest *" : "Service needed"}</span>
-            <select name="service" defaultValue="" required={home}>
-              <option value="" disabled>Select a service</option>
-              {serviceOptions.map((service) => (
-                <option key={service.slug} value={service.title}>{service.shortTitle}</option>
-              ))}
-              <option value="Other">Other</option>
-            </select>
-          </label>
-        </div>
+        {homeCta ? serviceField : (
+          <div className="tv-form__row">
+            {home ? (
+              <label className="tv-field">
+                <span>Website</span>
+                <input name="website" maxLength={300} placeholder="https://" />
+              </label>
+            ) : (
+              <label className="tv-field">
+                <span>Company</span>
+                <input name="company" maxLength={120} placeholder="Company name" />
+              </label>
+            )}
+            {serviceField}
+          </div>
+        )}
         <label className="tv-field">
           <span>Project details</span>
           <textarea
@@ -123,11 +129,16 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
             required
             minLength={10}
             maxLength={5000}
-            placeholder="Tell us about your goals, timeline, and any context that helps."
+            placeholder={homeCta ? "Scope, timeline, budget, and any useful links." : "Tell us about your goals, timeline, and any context that helps."}
           />
         </label>
-        <button type="submit" className="tv-btn tv-btn--accent tv-btn--lg" style={{ alignSelf: "flex-start" }} disabled={submitting}>
-          {submitting ? "Sending…" : home ? "Send Message" : "Get a Quote"} <span className="tv-btn__icon" aria-hidden>→</span>
+        <button
+          type="submit"
+          className={`tv-btn tv-btn--accent tv-btn--lg tv-form__submit${homeCta ? " tv-form__submit--full" : ""}`}
+          disabled={submitting}
+        >
+          {submitting ? "Sending…" : homeCta ? "Submit Request" : home ? "Send Message" : "Get a Quote"}
+          {!homeCta && <span className="tv-btn__icon" aria-hidden>→</span>}
         </button>
         {feedback && (
           <p className={`tv-form__feedback tv-form__feedback--${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>
