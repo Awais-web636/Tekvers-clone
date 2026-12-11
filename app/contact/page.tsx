@@ -35,7 +35,7 @@ export default function ContactPage() {
               <p><span>✦</span> 100% client satisfaction</p>
             </div>
           </div>
-          <QuoteForm serviceOptions={services} textareaRows={6} variant="home" />
+               <QuoteForm serviceOptions={services} textareaRows={6} variant="home" buttonText="Send Message" />
         </div>
       </section>
 
