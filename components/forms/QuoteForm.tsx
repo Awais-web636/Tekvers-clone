@@ -127,7 +127,7 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
           />
         </label>
         <button type="submit" className="tv-btn tv-btn--accent tv-btn--lg" style={{ alignSelf: "flex-start" }} disabled={submitting}>
-          {submitting ? "Sending…" : home ? "Submit Request" : "Get a Quote"} <span className="tv-btn__icon" aria-hidden>→</span>
+          {submitting ? "Sending…" : home ? "Send Message" : "Get a Quote"} <span className="tv-btn__icon" aria-hidden>→</span>
         </button>
         {feedback && (
           <p className={`tv-form__feedback tv-form__feedback--${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>
