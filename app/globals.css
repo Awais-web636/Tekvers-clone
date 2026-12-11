@@ -219,11 +219,11 @@ slateY(-4px); border-color: rgba(46,91,255,.28); box-shadow: var(--shadow-md); }
   gap:2rem;
   border:1px solid rgba(255,255,255,.08);
   border-radius:999px;
-  background:rgba(8,9,13,.86);
+  background:rgba(20,40,120,.92);
   box-shadow:0 10px 40px -12px rgba(0,0,0,.45);
   backdrop-filter:blur(18px);
 }
-.tv-header--scrolled .tv-header__bar { min-height:82px; background:rgba(8,9,13,.92); }
+.tv-header--scrolled .tv-header__bar { min-height:82px; background:rgba(20,40,120,.92); }
 .tv-header--hero .tv-header__bar { border-color:rgba(255,255,255,.10); }
 .tv-header--hero .tv-header__logo { color:#fff; }
 .tv-header--hero .tv-header__talk { background:transparent; border:0; color:#fff; }
