@@ -28,7 +28,7 @@ export function getMongoClient() {
  */
 async function ensureSchema(db: Db) {
   const existing = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((c) => c.name));
-  for (const name of ["contact_submissions", "users", "password_resets"]) {
+  for (const name of ["contact_submissions", "users", "password_resets", "jira_automation"]) {
     if (!existing.has(name)) {
       try {
         await db.createCollection(name);
@@ -46,6 +46,7 @@ async function ensureSchema(db: Db) {
     // Auto-delete reset tokens once they have expired.
     db.collection("password_resets").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0, name: "expiresAt_ttl" }),
     db.collection("contact_submissions").createIndex({ createdAt: -1 }, { name: "createdAt_desc" }),
+    db.collection("jira_automation").createIndex({ createdAt: -1 }, { name: "createdAt_desc" }),
   ]);
 }
 
