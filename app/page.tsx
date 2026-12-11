@@ -198,19 +198,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="tv-section tv-contact-cta" id="contact">
+      <section className="tv-section tv-section--dark tv-contact-cta" id="contact">
         <div className="tv-container tv-contact-cta__grid">
           <div>
             <p className="tv-eyebrow">Get a free quote</p>
-            <h2 className="tv-heading__title">Let&apos;s build<br/>what&apos;s next.</h2>
+            <h2 className="tv-heading__title tv-contact-cta__title">Let&apos;s build what&apos;s next.</h2>
             <div className="tv-contact-cta__points">
-              <p><span>✦</span> Response within one business day</p>
-              <p><span>✦</span> Fixed-scope builds, team augmentation or fractional CTO</p>
-              <p><span>✦</span> NDA-friendly, timezone-aligned delivery</p>
+              <p><span aria-hidden="true">—</span> Response within one business day</p>
+              <p><span aria-hidden="true">—</span> Fixed-scope builds, team augmentation or fractional CTO</p>
+              <p><span aria-hidden="true">—</span> NDA-friendly, timezone-aligned delivery</p>
             </div>
             <a className="tv-contact-cta__mail" href="mailto:connect@tekvers.com">connect@tekvers.com</a>
           </div>
-          <QuoteForm serviceOptions={services.slice(0, 12)} textareaRows={5} variant="home" />
+          <QuoteForm serviceOptions={services.slice(0, 12)} textareaRows={4} variant="home-cta" />
         </div>
       </section>
     </>
