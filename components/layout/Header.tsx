@@ -20,6 +20,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<keyof typeof megaMenus | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const scrollProgressRef = useRef<HTMLDivElement>(null);
   const dropdownCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const cancelDropdownClose = () => {
@@ -58,7 +59,12 @@ export function Header() {
   );
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      scrollProgressRef.current?.style.setProperty("--scroll-progress", `${Math.min(progress, 1)}`);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -94,6 +100,7 @@ export function Header() {
 
   return (
     <>
+      <div ref={scrollProgressRef} className={cn("tv-scroll-progress", scrolled && "is-visible")} aria-hidden="true" />
       <header className={cn("tv-header", scrolled && "tv-header--scrolled", pathname === "/" && !scrolled && "tv-header--hero")}>
         <div className="tv-header__bar">
           <div className="tv-header__brand">
