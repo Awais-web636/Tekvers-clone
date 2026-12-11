@@ -12,7 +12,7 @@ export function getMongoClient() {
   }
 
   if (!global._mongoClientPromise) {
-    const client = new MongoClient(uri);
+    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 8000, connectTimeoutMS: 8000 });
     global._mongoClientPromise = client.connect().catch((error) => {
       global._mongoClientPromise = undefined; // allow retry after a failed connect
       throw error;
