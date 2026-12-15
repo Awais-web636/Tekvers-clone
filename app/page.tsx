@@ -3,7 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/case-studies";
 import { homeProjectSlugs } from "@/data/projects";
-import { homeProductCards, exploreLinks } from "@/data/home";
+import { homeProductCards } from "@/data/home";
 import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 import { InsightsCarousel } from "@/components/sections/InsightsCarousel";
 import { homeFaqs, stats, techStack, testimonials } from "@/data/site";
@@ -112,10 +112,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <nav className="tv-explore" aria-label="Explore products and guides">
-            <span className="tv-explore__label">Explore</span>
-            {exploreLinks.map((l) => (<Link key={l.href} href={l.href} className="tv-explore__pill">{l.label}</Link>))}
-          </nav>
         </div>
       </section>
 

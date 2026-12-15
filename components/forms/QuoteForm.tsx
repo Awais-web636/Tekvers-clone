@@ -32,6 +32,7 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const formValue = (name: string) => formData.get(name)?.toString() ?? "";
     setSubmitting(true);
     setFeedback(null);
 
@@ -40,12 +41,11 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          company: formData.get("company"),
-          service: formData.get("service"),
-          website: variant === "home" ? formData.get("website") : undefined,
-          message: formData.get("message"),
+          name: formValue("name"),
+          email: formValue("email"),
+          company: formValue("company"),
+          service: formValue("service"),
+          message: formValue("message"),
         }),
       });
       const result: unknown = await response.json();
@@ -105,19 +105,12 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
             <input name="email" type="email" required maxLength={254} placeholder="you@company.com" />
           </label>
         </div>
-        {homeCta ? serviceField : (
+        {home ? serviceField : (
           <div className="tv-form__row">
-            {home ? (
-              <label className="tv-field">
-                <span>Website</span>
-                <input name="website" maxLength={300} placeholder="https://" />
-              </label>
-            ) : (
-              <label className="tv-field">
-                <span>Company</span>
-                <input name="company" maxLength={120} placeholder="Company name" />
-              </label>
-            )}
+            <label className="tv-field">
+              <span>Company</span>
+              <input name="company" maxLength={120} placeholder="Company name" />
+            </label>
             {serviceField}
           </div>
         )}

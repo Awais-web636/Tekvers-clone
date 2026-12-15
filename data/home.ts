@@ -13,17 +13,3 @@ export const homeProductCards = [
   { slug: "outbound", category: "Outbound sales & agencies", name: "AI Outbound Dialer", tagline: "Outbound that qualifies leads — not inbound that answers them.", bullets: ["Campaign management with AI disclosure scripts", "CSV contact import with consent flags", "Dial loop with calling windows & DNC scrub"] },
   { slug: "medical-billing", category: "Med spa & clinics", name: "Medical Billing", tagline: "Collect deposits and balances — without a full POS or RCM stack.", bullets: ["Service catalog with pricing for estimates & voice quoting", "Deposit collection at booking via scheduling webhooks", "Invoice generation for patient balances"] },
 ] as const;
-
-export const exploreLinks = [
-  { label: "Zallo", href: "/products/zallo" },
-  { label: "Tekvers ERP", href: "/products/erp" },
-  { label: "Tekvers LIMS", href: "/products/lims" },
-  { label: "Tekvers TMS", href: "/products/tms" },
-  { label: "Suite Platform", href: "/products/platform" },
-  { label: "CRM", href: "/products/crm" },
-  { label: "POS", href: "/products/pos" },
-  { label: "Finance", href: "/products/finance" },
-  { label: "HRM", href: "/products/hrm" },
-  { label: "HRM guide", href: "/guides/hrm-buyers-guide" },
-  { label: "HRM use cases", href: "/blog/hrm-employee-lifecycle-use-cases" },
-] as const;

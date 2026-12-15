@@ -3,7 +3,7 @@ import Link from "next/link";
 /** Recurring "Start a project" block shown above the footer on inner pages (mirrors tekvers.com). */
 export function CtaBand() {
   return (
-    <section className="tv-section tv-ctaband">
+    <section className="tv-section tv-section--dark tv-ctaband">
       <div className="tv-container">
         <div className="tv-page__closing">
           <div>

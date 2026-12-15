@@ -53,6 +53,7 @@ export const megaMenus = {
           { label: "Custom software", href: "/services/software-development" },
           { label: "Web applications", href: "/services/web-development-pakistan" },
           { label: "Mobile apps", href: "/services/mobile-app-development" },
+          { label: "SaaS development", href: "/services/saas-developer" },
           { label: "E-commerce", href: "/services/ecommerce-solutions" },
         ],
       },
@@ -69,9 +70,25 @@ export const megaMenus = {
     ],
   },
   Products: {
-    description: "Software we build and run, ready to help your business work better.",
+    description: "Software we build and run, live today or in development.",
     cta: { label: "All products", href: "/products" },
     groups: [
+      {
+        heading: "Flagship",
+        items: [
+          { label: "Zallo", description: "AI receptionist, live", href: "/products/zallo" },
+          { label: "Tekvers ERP", description: "Operations and finance", href: "/products/erp" },
+          { label: "Tekvers LIMS", description: "Laboratory information system", href: "/products/lims" },
+          { label: "Tekvers TMS", description: "Industrial task management", href: "/products/tms" },
+        ],
+      },
+      {
+        heading: "In development",
+        items: [
+          { label: "Pharma platform", href: "/products/pharma-platform" },
+          { label: "Petrol pump manager", href: "/products/petrol-pump-manager" },
+        ],
+      },
       {
         heading: "Business suite",
         items: [
@@ -80,24 +97,6 @@ export const megaMenus = {
           { label: "POS", href: "/products/pos" },
           { label: "Finance", href: "/products/finance" },
           { label: "HRM", href: "/products/hrm" },
-        ],
-      },
-      {
-        heading: "Flagship",
-        items: [
-          { label: "Zallo", description: "AI receptionist", href: "/products/zallo" },
-          { label: "Tekvers ERP", description: "Operations and finance", href: "/products/erp" },
-          { label: "Tekvers LIMS", description: "Laboratory information system", href: "/products/lims" },
-          { label: "Tekvers TMS", description: "Industrial task management", href: "/products/tms" },
-        ],
-      },
-      {
-        heading: "Industry products",
-        items: [
-          { label: "Cosmetics ERP", href: "/products/cosmetics-personal-care-erp" },
-          { label: "Pharmaceutical ERP", href: "/products/pharmaceutical-erp" },
-          { label: "Property management", href: "/products/hostel-property-management-system" },
-          { label: "Manpower ERP", href: "/products/manpower" },
         ],
       },
     ],
