@@ -68,9 +68,21 @@ export async function POST(request: Request) {
     );
 
     const results = await Promise.allSettled(tasks);
-    results.forEach((r) => {
-      if (r.status === "rejected") console.error("Contact email delivery failed:", r.reason);
+    const emailFailures = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+    emailFailures.forEach((r) => {
+      console.error("Contact email delivery failed:", r.reason);
     });
+
+    if (emailFailures.length > 0 && emailFailures.length === results.length) {
+      // Submission was saved, but no emails were delivered.
+      return NextResponse.json(
+        {
+          message:
+            "Thanks for reaching out. Your request was received, but we couldn’t send the confirmation email right now. We’ll still follow up shortly.",
+        },
+        { status: 201 },
+      );
+    }
 
     return NextResponse.json({ message: "Thanks for reaching out. We’ll be in touch soon." }, { status: 201 });
   } catch (error) {

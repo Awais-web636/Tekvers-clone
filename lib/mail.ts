@@ -8,26 +8,35 @@ type MailPayload = {
   replyTo?: string;
 };
 
+function normalizeEnv(value: string | undefined) {
+  if (!value) return "";
+  // Trim, strip accidental surrounding quotes (common when pasting into Vercel), then trim again.
+  const trimmed = value.trim().replace(/^["']|["']$/g, "").trim();
+  return trimmed;
+}
+
 function getMailer() {
-  const user = process.env.MAIL_USER?.trim();
-  // Gmail app passwords are sometimes copied with spaces; remove them defensively.
-  const pass = process.env.MAIL_PASS?.replace(/\s+/g, "");
+  const user = normalizeEnv(process.env.MAIL_USER);
+  // Gmail app passwords are often copied with spaces; remove all whitespace.
+  const pass = normalizeEnv(process.env.MAIL_PASS).replace(/\s+/g, "");
   if (!user || !pass) {
     throw new Error("MAIL_USER and MAIL_PASS must be defined in environment variables.");
   }
 
   return nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
     auth: { user, pass },
   });
 }
 
 export function getAdminEmail() {
-  return (process.env.MAIL_ADMIN || process.env.MAIL_USER || "").trim();
+  return normalizeEnv(process.env.MAIL_ADMIN) || normalizeEnv(process.env.MAIL_USER);
 }
 
 export function getFromAddress() {
-  const user = process.env.MAIL_USER?.trim();
+  const user = normalizeEnv(process.env.MAIL_USER);
   return user ? `Tekvers <${user}>` : undefined;
 }
 
