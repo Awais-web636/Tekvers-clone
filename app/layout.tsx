@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { GsapEffects } from "@/components/layout/GsapEffects";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 
 // The live tekvers.com maps its --font-geist-sans variable to Outfit, so the same face is used here.
 const geistSans = Outfit({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <Footer />
+          <WhatsAppFloat />
         </AuthProvider>
       </body>
     </html>

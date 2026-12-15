@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/mongodb";
-import { createSessionToken, hashPassword, sessionCookie } from "@/lib/auth";
+import { createEmailVerificationToken, hashPassword } from "@/lib/auth";
+import { getAdminEmail, sendMail } from "@/lib/mail";
+import { signupAdminEmail, verifyEmailEmail } from "@/lib/email-templates";
 
 export const runtime = "nodejs";
 
@@ -11,6 +13,15 @@ const schema = z.object({
   company: z.string().trim().max(120).optional().default(""),
   password: z.string().min(8, "Password must be at least 8 characters.").max(128),
 }).strict();
+
+function getAppUrl(request: Request) {
+  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (configured) return configured.replace(/\/$/, "");
+  const origin = request.headers.get("origin");
+  if (origin) return origin.replace(/\/$/, "");
+  const url = new URL(request.url);
+  return `${url.protocol}//${url.host}`;
+}
 
 export async function POST(request: Request) {
   let payload: unknown;
@@ -36,23 +47,69 @@ export async function POST(request: Request) {
     }
 
     const now = new Date();
+    const { raw, hash } = createEmailVerificationToken();
+    const verifyExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+
     const doc = {
       name,
       email,
       company,
       passwordHash: hashPassword(password),
+      emailVerified: false,
+      emailVerifyTokenHash: hash,
+      emailVerifyExpires: verifyExpires,
       createdAt: now,
       updatedAt: now,
     };
-    const result = await users.insertOne(doc);
+    await users.insertOne(doc);
 
-    const token = createSessionToken({ sub: String(result.insertedId), email });
-    const res = NextResponse.json(
-      { user: { id: String(result.insertedId), name, email, company } },
+    const verifyUrl = `${getAppUrl(request)}/verify-email?token=${encodeURIComponent(raw)}&email=${encodeURIComponent(email)}`;
+
+    if (process.env.NODE_ENV !== "production") {
+      console.log("[auth] Verification link for", email, ":", verifyUrl);
+    }
+
+    // Send verification email to the user (required) and a notification to admin (best-effort).
+    const verifyMail = verifyEmailEmail({ name, verifyUrl });
+    const adminMail = signupAdminEmail({ name, email, company });
+    const adminEmail = getAdminEmail();
+
+    try {
+      await sendMail({
+        to: email,
+        subject: verifyMail.subject,
+        text: verifyMail.text,
+        html: verifyMail.html,
+      });
+    } catch (mailError) {
+      console.error("Signup verification email delivery failed:", mailError);
+      // If we couldn't send the verification email, remove the unverified account so the user can retry.
+      await users.deleteOne({ email, emailVerified: false });
+      return NextResponse.json(
+        { error: "We couldn’t send the verification email. Please check the email address and try again, or contact support." },
+        { status: 503 },
+      );
+    }
+
+    // Admin notification is best-effort and should not block signup.
+    if (adminEmail) {
+      void sendMail({
+        to: adminEmail,
+        subject: adminMail.subject,
+        text: adminMail.text,
+        html: adminMail.html,
+        replyTo: email,
+      }).catch((err) => console.error("Signup admin notification email failed:", err));
+    }
+
+    return NextResponse.json(
+      {
+        message: "Account created. Please check your email to verify your account before signing in.",
+        requiresVerification: true,
+        email,
+      },
       { status: 201 },
     );
-    res.cookies.set(sessionCookie.name, token, sessionCookie.options);
-    return res;
   } catch (error) {
     if ((error as { code?: number }).code === 11000) {
       return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });

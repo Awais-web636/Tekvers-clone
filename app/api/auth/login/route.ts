@@ -28,10 +28,26 @@ export async function POST(request: Request) {
 
   try {
     const users = (await getDb()).collection("users");
-    const user = await users.findOne<{ _id: unknown; name: string; email: string; company?: string; passwordHash: string }>({ email });
+    const user = await users.findOne<{
+      _id: unknown;
+      name: string;
+      email: string;
+      company?: string;
+      passwordHash: string;
+      emailVerified?: boolean;
+    }>({ email });
 
     if (!user || !user.passwordHash || !verifyPassword(password, user.passwordHash)) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+    }
+
+    // Require email verification for accounts that have a verification flag.
+    // (Legacy accounts created before verification was added may not have this field.)
+    if (user.emailVerified === false) {
+      return NextResponse.json(
+        { error: "Please verify your email address before signing in. Check your inbox for the verification link." },
+        { status: 403 },
+      );
     }
 
     const token = createSessionToken({ sub: String(user._id), email: user.email });

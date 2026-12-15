@@ -1,16 +1,18 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/mongodb";
+import { getAdminEmail, sendMail } from "@/lib/mail";
+import { contactAdminEmail, contactUserEmail } from "@/lib/email-templates";
 
 export const runtime = "nodejs";
 
 const submissionSchema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(254),
-  company: z.string().trim().max(120).optional().default(""),
-  service: z.string().trim().max(120).optional().default(""),
-  website: z.string().trim().max(300).optional().default(""),
-  message: z.string().trim().min(10).max(5000),
+  company: z.string().trim().max(120).nullish().transform((v) => v ?? ""),
+  service: z.string().trim().max(120).nullish().transform((v) => v ?? ""),
+  website: z.string().trim().max(300).nullish().transform((v) => v ?? ""),
+  message: z.string().trim().min(5, "Message must be at least 5 characters.").max(5000),
 }).strict();
 
 export async function POST(request: Request) {
@@ -35,6 +37,39 @@ export async function POST(request: Request) {
       ...parsed.data,
       status: "new",
       createdAt: new Date(),
+    });
+
+    // Send notification to admin and confirmation to the person who submitted the form.
+    // Email delivery issues are logged but do not fail the submission after it has been saved.
+    const adminEmail = getAdminEmail();
+    const adminMail = contactAdminEmail(parsed.data);
+    const userMail = contactUserEmail({ name: parsed.data.name, service: parsed.data.service, message: parsed.data.message });
+
+    const tasks: Promise<unknown>[] = [];
+    if (adminEmail) {
+      tasks.push(
+        sendMail({
+          to: adminEmail,
+          subject: adminMail.subject,
+          text: adminMail.text,
+          html: adminMail.html,
+          replyTo: parsed.data.email,
+        }),
+      );
+    }
+    tasks.push(
+      sendMail({
+        to: parsed.data.email,
+        subject: userMail.subject,
+        text: userMail.text,
+        html: userMail.html,
+        replyTo: adminEmail || undefined,
+      }),
+    );
+
+    const results = await Promise.allSettled(tasks);
+    results.forEach((r) => {
+      if (r.status === "rejected") console.error("Contact email delivery failed:", r.reason);
     });
 
     return NextResponse.json({ message: "Thanks for reaching out. We’ll be in touch soon." }, { status: 201 });

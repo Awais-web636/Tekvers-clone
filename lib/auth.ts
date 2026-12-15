@@ -75,6 +75,16 @@ export function hashResetToken(raw: string) {
   return createHmac("sha256", getAuthSecret()).update(raw).digest("hex");
 }
 
+export function createEmailVerificationToken() {
+  const raw = randomBytes(32).toString("hex");
+  const hash = createHmac("sha256", getAuthSecret()).update(raw).digest("hex");
+  return { raw, hash };
+}
+
+export function hashEmailVerificationToken(raw: string) {
+  return createHmac("sha256", getAuthSecret()).update(raw).digest("hex");
+}
+
 export const sessionCookie = {
   name: "tv_session",
   options: {

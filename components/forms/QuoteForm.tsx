@@ -32,7 +32,7 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const formValue = (name: string) => formData.get(name)?.toString() ?? "";
+    const formValue = (name: string) => (formData.get(name)?.toString() ?? "").trim();
     setSubmitting(true);
     setFeedback(null);
 
@@ -41,12 +41,12 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          company: formData.get("company"),
-          service: formData.get("service"),
-          website: variant === "home" ? formData.get("website") : undefined,
-          message: formData.get("message"),
+          name: formValue("name"),
+          email: formValue("email"),
+          company: formValue("company"),
+          service: formValue("service"),
+          website: formValue("website"),
+          message: formValue("message"),
         }),
       });
       const result: unknown = await response.json();
@@ -128,7 +128,7 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
             name="message"
             rows={textareaRows}
             required
-            minLength={10}
+            minLength={5}
             maxLength={5000}
             placeholder={homeCta ? "Scope, timeline, budget, and any useful links." : "Tell us about your goals, timeline, and any context that helps."}
           />
