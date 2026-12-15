@@ -13,7 +13,7 @@ type ServiceOption = {
 type QuoteFormProps = {
   serviceOptions: ServiceOption[];
   textareaRows: number;
-  variant?: "default" | "home" | "home-cta";
+  variant?: "default" | "home" | "home-cta" | "contact";
 };
 
 type FormFeedback = {
@@ -22,7 +22,8 @@ type FormFeedback = {
 };
 
 export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }: QuoteFormProps) {
-  const home = variant === "home" || variant === "home-cta";
+  const contact = variant === "contact";
+  const home = contact || variant === "home" || variant === "home-cta";
   const homeCta = variant === "home-cta";
   const { notify } = useAuth();
   const [submitting, setSubmitting] = useState(false);
@@ -93,8 +94,14 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
 
   return (
     <div className="tv-contact-card">
-      <h3 className="tv-contact-card__title">{home ? "Get a Free Quote" : "Get a Quote"}</h3>
-      <p className="tv-contact-card__sub">{home ? "Share your requirements and our team will get back to you within one business day." : "Share your details and we’ll get back to you with a tailored estimate."}</p>
+      {contact ? (
+        <p className="tv-contact-form__note">Fields marked * are required.</p>
+      ) : (
+        <>
+          <h3 className="tv-contact-card__title">{home ? "Get a Free Quote" : "Get a Quote"}</h3>
+          <p className="tv-contact-card__sub">{home ? "Share your requirements and our team will get back to you within one business day." : "Share your details and we’ll get back to you with a tailored estimate."}</p>
+        </>
+      )}
       <form className="tv-form" onSubmit={handleSubmit}>
         <div className="tv-form__row">
           <label className="tv-field">
@@ -103,10 +110,18 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
           </label>
           <label className="tv-field">
             <span>{home ? "Email *" : "Work email"}</span>
-            <input name="email" type="email" required maxLength={254} placeholder="you@company.com" />
+            <input name="email" type="email" required maxLength={254} placeholder={contact ? "your@email.com" : "you@company.com"} />
           </label>
         </div>
-        {homeCta ? serviceField : (
+        {contact ? (
+          <div className="tv-form__row">
+            {serviceField}
+            <label className="tv-field">
+              <span>Website</span>
+              <input name="website" maxLength={300} placeholder="https://" />
+            </label>
+          </div>
+        ) : homeCta ? serviceField : (
           <div className="tv-form__row">
             {home ? (
               <label className="tv-field">
@@ -130,7 +145,13 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
             required
             minLength={5}
             maxLength={5000}
-            placeholder={homeCta ? "Scope, timeline, budget, and any useful links." : "Tell us about your goals, timeline, and any context that helps."}
+            placeholder={
+              contact
+                ? "Timeline, tech stack, links—anything that helps."
+                : homeCta
+                  ? "Scope, timeline, budget, and any useful links."
+                  : "Tell us about your goals, timeline, and any context that helps."
+            }
           />
         </label>
         <button
@@ -138,8 +159,8 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
           className={`tv-btn tv-btn--accent tv-btn--lg tv-form__submit${homeCta ? " tv-form__submit--full" : ""}`}
           disabled={submitting}
         >
-          {submitting ? "Sending…" : homeCta ? "Submit Request" : home ? "Send Message" : "Get a Quote"}
-          {!homeCta && <span className="tv-btn__icon" aria-hidden>→</span>}
+          {submitting ? "Sending…" : contact ? "Send message" : homeCta ? "Submit Request" : home ? "Send Message" : "Get a Quote"}
+          {!contact && !homeCta && <span className="tv-btn__icon" aria-hidden>→</span>}
         </button>
         {feedback && (
           <p className={`tv-form__feedback tv-form__feedback--${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>

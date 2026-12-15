@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { mainNav, megaMenus } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -19,6 +17,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<keyof typeof megaMenus | null>(null);
+  const [footerVisible, setFooterVisible] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const scrollProgressRef = useRef<HTMLDivElement>(null);
   const dropdownCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -35,39 +34,27 @@ export function Header() {
     dropdownCloseTimer.current = setTimeout(() => setActiveDropdown(null), 180);
   };
 
-  useGSAP(
-    () => {
-      const panel = navRef.current?.querySelector(".tv-mega");
-      if (!panel) return;
-
-      const motion = gsap.matchMedia();
-      motion.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(panel, { autoAlpha: 0, y: -12, duration: 0.28, ease: "power2.out" });
-        gsap.from(panel.querySelectorAll(".tv-mega__intro, .tv-mega__col"), {
-          autoAlpha: 0,
-          y: 10,
-          duration: 0.35,
-          stagger: 0.06,
-          delay: 0.04,
-          ease: "power2.out",
-        });
-      });
-
-      return () => motion.revert();
-    },
-    { dependencies: [activeDropdown], revertOnUpdate: true },
-  );
-
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
       scrollProgressRef.current?.style.setProperty("--scroll-progress", `${Math.min(progress, 1)}`);
+      const footer = document.querySelector(".tv-footer");
+      if (footer) {
+        const { top, bottom } = footer.getBoundingClientRect();
+        const visible = top < window.innerHeight && bottom > 0;
+        setFooterVisible(visible);
+        if (visible) setActiveDropdown(null);
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -101,7 +88,15 @@ export function Header() {
   return (
     <>
       <div ref={scrollProgressRef} className={cn("tv-scroll-progress", scrolled && "is-visible")} aria-hidden="true" />
-      <header className={cn("tv-header", scrolled && "tv-header--scrolled", pathname === "/" && !scrolled && "tv-header--hero")}>
+      <header
+        className={cn(
+          "tv-header",
+          scrolled && "tv-header--scrolled",
+          pathname === "/" && !scrolled && "tv-header--hero",
+          footerVisible && "tv-header--hidden",
+        )}
+        inert={footerVisible}
+      >
         <div className="tv-header__bar">
           <div className="tv-header__brand">
             <Link href="/" className="tv-header__logo" aria-label="Tekvers home">TEKVERS</Link>
