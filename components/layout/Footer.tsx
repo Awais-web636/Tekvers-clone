@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Mail, MessageCircle } from "lucide-react";
 import { footerCompany, footerProducts, footerServices } from "@/data/navigation";
+import { WHATSAPP_LINK } from "@/lib/contact-links";
 
 export function Footer() {
   return (
@@ -7,17 +9,22 @@ export function Footer() {
       <div className="tv-container">
         <div className="tv-footer__grid">
           <div className="tv-footer__brand-col">
-            <p className="tv-footer__brand">TEKVERS</p>
             <p className="tv-footer__about">Full-service technology partner. AI, software and cloud for growing businesses.</p>
             <div className="tv-footer__socials" aria-label="Social links">
-              <a className="tv-footer__social" href="https://github.com/tekvers" target="_blank" rel="noreferrer" aria-label="GitHub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              <a className="tv-footer__social" href="https://github.com/tekvers" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.4 7.9 10.9.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.22.7-3.9-1.55-3.9-1.55-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.27.72-1.56-2.57-.29-5.27-1.29-5.27-5.74 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.06.75.81 1.2 1.84 1.2 3.11 0 4.46-2.71 5.45-5.3 5.73.42.37.77 1.1.77 2.22 0 1.6-.01 2.9-.01 3.3 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                </svg>
               </a>
-              <a className="tv-footer__social" href="https://instagram.com/tek_vers" target="_blank" rel="noreferrer" aria-label="Instagram">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <a className="tv-footer__social" href="https://www.instagram.com/tek_vers" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                </svg>
               </a>
               <a className="tv-footer__social" href="mailto:connect@tekvers.com" aria-label="Email">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <Mail size={20} strokeWidth={1.8} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -59,12 +66,10 @@ export function Footer() {
                 </span>
               </li>
               <li>
-                <span className="tv-footer__availability">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/>
-                  </svg>
-                  Available 24/7
-                </span>
+                <a className="tv-footer__contact" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
+                  WhatsApp +92 300 8358377
+                </a>
               </li>
             </ul>
           </div>
