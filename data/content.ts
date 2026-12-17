@@ -2,6 +2,7 @@ export function titleFromSlug(slug: string) {
   return slug
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (m) => m.toUpperCase())
+    .replace(/\bAaa\b/g, "AAA")
     .replace(/\bAi\b/g, "AI")
     .replace(/\bCrm\b/g, "CRM")
     .replace(/\bErp\b/g, "ERP")

@@ -103,7 +103,7 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
         </>
       )}
       <form className="tv-form" onSubmit={handleSubmit}>
-        <div className="tv-form__row">
+        <div className={contact ? "tv-cx-stack" : "tv-form__row"}>
           <label className="tv-field">
             <span>{home ? "Name" : "Full name"}</span>
             <input name="name" required minLength={2} maxLength={120} placeholder="Your name" />
@@ -113,15 +113,7 @@ export function QuoteForm({ serviceOptions, textareaRows, variant = "default" }:
             <input name="email" type="email" required maxLength={254} placeholder={contact ? "your@email.com" : "you@company.com"} />
           </label>
         </div>
-        {contact ? (
-          <div className="tv-form__row">
-            {serviceField}
-            <label className="tv-field">
-              <span>Website</span>
-              <input name="website" maxLength={300} placeholder="https://" />
-            </label>
-          </div>
-        ) : homeCta ? serviceField : (
+        {contact || homeCta ? serviceField : (
           <div className="tv-form__row">
             {home ? (
               <label className="tv-field">
